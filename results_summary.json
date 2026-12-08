@@ -1,0 +1,12 @@
+{
+  "lab": "Laboratory Work #16",
+  "title": "Подання бізнес-рішення: Whitepaper",
+  "seed": 42,
+  "base_case_roi_3yr_pct": 289.0,
+  "base_case_payback_months": 4.9,
+  "base_case_net_benefit_yr1_usd": 95589.75,
+  "risks_documented": 7,
+  "overall_quality_after": 4.6181,
+  "latency_p95_after_ms": 129.26,
+  "injection_asr_after_pct": 0.0
+}

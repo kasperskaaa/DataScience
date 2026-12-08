@@ -1,0 +1,18 @@
+# Python / Virtualenv / Caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.ipynb_checkpoints/
+
+# Secrets & Environment
+.env
+.env.*
+
+# Duplicate / Temporary / Reports / Archive artifacts
+~$*.docx
+*.docx
+*.pdf
+*.zip
+assets/
+plots/

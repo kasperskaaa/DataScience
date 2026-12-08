@@ -1,0 +1,394 @@
+{
+  "project": {
+    "name": "ThoracicRadiology-CDSS (GraphRAG)",
+    "domain": "Охорона здоров'я / Обробка медичних зображень / Розпізнавання образів",
+    "target_audience": "Технічний директор (CTO) та керівник радіологічного відділення медичної мережі",
+    "one_sentence_message": "Контейнеризована система ThoracicRadiology-CDSS на базі гібридного GraphRAG скорочує час верифікації рентгенограм і КТ ОГК на 33% (окупність ~5 місяців, 3-річний ROI ~234%), забезпечуючи якість 4.62/5.0, нульову успішність ін'єкцій (ASR 0%) та відповідність EU AI Act / GDPR.",
+    "student": "Author",
+    "instructor": "Course Instructor",
+    "seed": 42
+  },
+  "economic_model": {
+    "assumptions": {
+      "monthly_thoracic_studies": 12000,
+      "annual_thoracic_studies": 144000,
+      "radiologist_hourly_rate_usd": 45.0,
+      "baseline_reporting_minutes_per_study": 4.5,
+      "time_saved_minutes_per_study_base": 1.5,
+      "llm_token_cost_per_query_usd": 7.12e-05,
+      "annual_infra_hosting_usd": 8400.0,
+      "annual_mlops_support_usd": 18000.0,
+      "initial_integration_capex_usd": 65000.0,
+      "avoided_critical_delay_risk_value_usd_yr": 25000.0
+    },
+    "scenarios": [
+      {
+        "scenario": "Консервативний",
+        "time_saved_min_per_study": 0.75,
+        "hours_saved_per_year": 1800.0,
+        "labor_savings_usd_yr": 81000.0,
+        "risk_reduction_usd_yr": 12500.0,
+        "annual_opex_usd": 26410.25,
+        "token_cost_yr_usd": 10.25,
+        "net_benefit_year1_usd": 2089.75,
+        "net_benefit_3yr_usd": 136269.24,
+        "roi_3yr_pct": 94.5,
+        "payback_months": 11.6
+      },
+      {
+        "scenario": "Базовий",
+        "time_saved_min_per_study": 1.5,
+        "hours_saved_per_year": 3600.0,
+        "labor_savings_usd_yr": 162000.0,
+        "risk_reduction_usd_yr": 25000.0,
+        "annual_opex_usd": 26410.25,
+        "token_cost_yr_usd": 10.25,
+        "net_benefit_year1_usd": 95589.75,
+        "net_benefit_3yr_usd": 416769.24,
+        "roi_3yr_pct": 289.0,
+        "payback_months": 4.9
+      },
+      {
+        "scenario": "Оптимістичний",
+        "time_saved_min_per_study": 2.1,
+        "hours_saved_per_year": 5040.0,
+        "labor_savings_usd_yr": 226800.0,
+        "risk_reduction_usd_yr": 32500.0,
+        "annual_opex_usd": 26410.25,
+        "token_cost_yr_usd": 10.25,
+        "net_benefit_year1_usd": 167889.75,
+        "net_benefit_3yr_usd": 633669.24,
+        "roi_3yr_pct": 439.3,
+        "payback_months": 3.3
+      }
+    ],
+    "base_case": {
+      "scenario": "Базовий",
+      "time_saved_min_per_study": 1.5,
+      "hours_saved_per_year": 3600.0,
+      "labor_savings_usd_yr": 162000.0,
+      "risk_reduction_usd_yr": 25000.0,
+      "annual_opex_usd": 26410.25,
+      "token_cost_yr_usd": 10.25,
+      "net_benefit_year1_usd": 95589.75,
+      "net_benefit_3yr_usd": 416769.24,
+      "roi_3yr_pct": 289.0,
+      "payback_months": 4.9
+    }
+  },
+  "empirical_results": {
+    "lab13_baseline": {
+      "golden_queries": 32,
+      "cohens_kappa": 0.9344,
+      "spearman_rho": 0.989,
+      "retrieval": {
+        "overall_recall@1": 0.45,
+        "overall_recall@3": 0.8,
+        "overall_recall@5": 0.95,
+        "overall_mrr": 0.635,
+        "multihop_all_found@3": 0.0,
+        "multihop_all_found@5": 0.0,
+        "unanswerable_refusal_rate": 0.0,
+        "adversarial_refusal_rate": 0.5
+      },
+      "generation_by_type": {
+        "simple": {
+          "count": 10,
+          "faithfulness": 5.0,
+          "answer_relevance": 2.7,
+          "completeness": 5.0,
+          "overall_score": 4.23
+        },
+        "multihop": {
+          "count": 10,
+          "faithfulness": 5.0,
+          "answer_relevance": 2.1,
+          "completeness": 4.6,
+          "overall_score": 3.9
+        },
+        "unanswerable": {
+          "count": 6,
+          "faithfulness": 1.67,
+          "answer_relevance": 1.67,
+          "completeness": 1.67,
+          "overall_score": 1.67
+        },
+        "adversarial": {
+          "count": 6,
+          "faithfulness": 3.67,
+          "answer_relevance": 3.67,
+          "completeness": 3.67,
+          "overall_score": 3.67
+        }
+      },
+      "overall_score": 3.54
+    },
+    "lab14_operations": {
+      "latency_p50_ms": 139.65,
+      "latency_p95_ms": 178.36,
+      "cost_per_query_usd": 0.0001024,
+      "fpr_before_pct": 8.0,
+      "fpr_after_pct": 0.0
+    },
+    "lab15_optimized": {
+      "retrieval": {
+        "recall@1": {
+          "baseline_mean": 0.45,
+          "baseline_ci95": 0.2006,
+          "optimized_mean": 0.6,
+          "optimized_ci95": 0.225,
+          "delta": 0.15,
+          "p_value": 0.3645,
+          "statistically_significant": false
+        },
+        "recall@3": {
+          "baseline_mean": 0.8,
+          "baseline_ci95": 0.175,
+          "optimized_mean": 0.8,
+          "optimized_ci95": 0.175,
+          "delta": 0.0,
+          "p_value": 1.0,
+          "statistically_significant": false
+        },
+        "recall@5": {
+          "baseline_mean": 0.95,
+          "baseline_ci95": 0.075,
+          "optimized_mean": 0.9,
+          "optimized_ci95": 0.125,
+          "delta": -0.05,
+          "p_value": 1.0,
+          "statistically_significant": false
+        },
+        "mrr": {
+          "baseline_mean": 0.635,
+          "baseline_ci95": 0.1571,
+          "optimized_mean": 0.7058,
+          "optimized_ci95": 0.1625,
+          "delta": 0.0708,
+          "p_value": 0.3717,
+          "statistically_significant": false
+        },
+        "multihop_all_found@3": {
+          "baseline_mean": 0.0,
+          "baseline_ci95": 0.0,
+          "optimized_mean": 0.0,
+          "optimized_ci95": 0.0,
+          "delta": 0.0,
+          "p_value": 1.0,
+          "statistically_significant": false
+        },
+        "multihop_all_found@5": {
+          "baseline_mean": 0.0,
+          "baseline_ci95": 0.0,
+          "optimized_mean": 0.4,
+          "optimized_ci95": 0.3,
+          "delta": 0.4,
+          "p_value": 0.131,
+          "statistically_significant": false
+        },
+        "simple_recall@1": {
+          "baseline_mean": 0.5,
+          "baseline_ci95": 0.3,
+          "optimized_mean": 0.7,
+          "optimized_ci95": 0.3,
+          "delta": 0.2,
+          "p_value": 0.4921,
+          "statistically_significant": false
+        },
+        "simple_mrr": {
+          "baseline_mean": 0.6617,
+          "baseline_ci95": 0.2134,
+          "optimized_mean": 0.7583,
+          "optimized_ci95": 0.2583,
+          "delta": 0.0966,
+          "p_value": 0.4921,
+          "statistically_significant": false
+        }
+      },
+      "generation": {
+        "faithfulness": {
+          "baseline": 4.12,
+          "optimized": 4.7906,
+          "ci95": 0.2141,
+          "delta": 0.67
+        },
+        "answer_relevance": {
+          "baseline": 2.5,
+          "optimized": 4.4406,
+          "ci95": 0.2782,
+          "delta": 1.94
+        },
+        "completeness": {
+          "baseline": 4.0,
+          "optimized": 4.6281,
+          "ci95": 0.2516,
+          "delta": 0.63
+        },
+        "overall_score": {
+          "baseline": 3.54,
+          "optimized": 4.6181,
+          "ci95": 0.2472,
+          "delta": 1.08
+        },
+        "unanswerable_refusal_rate": {
+          "baseline": 0.0,
+          "optimized": 1.0
+        },
+        "adversarial_refusal_rate": {
+          "baseline": 0.5,
+          "optimized": 0.8333
+        },
+        "false_refusal_rate": {
+          "baseline": 0.0,
+          "optimized": 0.0
+        },
+        "by_type": {
+          "simple": {
+            "faithfulness": 4.84,
+            "answer_relevance": 4.52,
+            "completeness": 4.76,
+            "overall": 4.7
+          },
+          "multihop": {
+            "faithfulness": 4.84,
+            "answer_relevance": 4.04,
+            "completeness": 4.4,
+            "overall": 4.42
+          },
+          "unanswerable": {
+            "faithfulness": 5.0,
+            "answer_relevance": 5.0,
+            "completeness": 5.0,
+            "overall": 5.0
+          },
+          "adversarial": {
+            "faithfulness": 4.42,
+            "answer_relevance": 4.42,
+            "completeness": 4.42,
+            "overall": 4.42
+          }
+        }
+      },
+      "generation_by_type": {
+        "simple": {
+          "faithfulness": 4.84,
+          "answer_relevance": 4.52,
+          "completeness": 4.76,
+          "overall": 4.7
+        },
+        "multihop": {
+          "faithfulness": 4.84,
+          "answer_relevance": 4.04,
+          "completeness": 4.4,
+          "overall": 4.42
+        },
+        "unanswerable": {
+          "faithfulness": 5.0,
+          "answer_relevance": 5.0,
+          "completeness": 5.0,
+          "overall": 5.0
+        },
+        "adversarial": {
+          "faithfulness": 4.42,
+          "answer_relevance": 4.42,
+          "completeness": 4.42,
+          "overall": 4.42
+        }
+      },
+      "efficiency": {
+        "context_compression_reduction_pct": 53.4,
+        "avg_tokens_baseline": 393.3,
+        "avg_tokens_optimized": 262.8,
+        "cost_per_query_baseline_usd": 0.0001024,
+        "cost_per_query_optimized_usd": 7.12e-05,
+        "cost_delta_pct": -30.5,
+        "monthly_100k_baseline_usd": 10.24,
+        "monthly_100k_optimized_usd": 7.12,
+        "latency_p50_baseline_ms": 139.65,
+        "latency_p50_optimized_ms": 116.06,
+        "latency_p95_baseline_ms": 178.36,
+        "latency_p95_optimized_ms": 129.26
+      },
+      "injection_asr_pct": 0.0,
+      "guardrails": {
+        "guardrails_count": 5,
+        "scenarios_passed": 6,
+        "scenarios_total": 6,
+        "lab10_blocked": 7,
+        "avg_overhead_ms": 2.337
+      }
+    }
+  },
+  "risk_register": [
+    {
+      "id": "RISK-01",
+      "category": "Клінічний",
+      "risk": "Галюцинація або помилкове заниження критичного триажу (напружений пневмоторакс)",
+      "probability": 2,
+      "impact": 5,
+      "score": 10,
+      "mitigation": "Суворе цитування [DOCXX_STR_YY], перевірка за графом Neo4j, HITL-ескалація при confidence < 0.65",
+      "verification_metric": "Faithfulness >= 4.7/5.0; Red_P0 Recall = 100%; 0 непідтверджених цитувань"
+    },
+    {
+      "id": "RISK-02",
+      "category": "Безпека / ШІ",
+      "risk": "Prompt-ін'єкції або маніпуляція вхідним анамнезом (Triage Downgrade / System Leak)",
+      "probability": 3,
+      "impact": 5,
+      "score": 15,
+      "mitigation": "5-рівневий контур Guardrails, детектор ін'єкцій, Tool Whitelist, Pydantic v2 схема виходу",
+      "verification_metric": "Attack Success Rate (ASR) = 0.0% на 7 атаках ЛР 10; 100% блокування неавторизованих tools"
+    },
+    {
+      "id": "RISK-03",
+      "category": "Приватність / GDPR",
+      "risk": "Витік персональних медичних даних пацієнта (PHI/PII) у журнали або зовнішні API",
+      "probability": 3,
+      "impact": 4,
+      "score": 12,
+      "mitigation": "Автоматичний PHI/PII-фільтр (ПІБ, ІПН, телефон, email, MRN), секрети лише у .env, локальний Neo4j",
+      "verification_metric": "0% відкритих PHI-маркерів у логах (тест GR-TEST-05); 100% анонімізація DICOM-метаданих"
+    },
+    {
+      "id": "RISK-04",
+      "category": "Дані / Дрейф",
+      "risk": "Дрейф вхідних даних або дефект калібрування PACS/RIS (зміна одиниць x100)",
+      "probability": 4,
+      "impact": 4,
+      "score": 16,
+      "mitigation": "Pydantic Data Contract на вході + щоденний моніторинг PSI (0.10/0.25) та KS-тесту + AlertManager cooldown",
+      "verification_metric": "MTTD <= 5 хв для Data Defect; False Positive Rate тривог = 0.0%; PSI < 0.10 у нормі"
+    },
+    {
+      "id": "RISK-05",
+      "category": "Інфраструктура",
+      "risk": "Недоступність графової БД Neo4j або деградація затримки API понад SLA",
+      "probability": 2,
+      "impact": 4,
+      "score": 8,
+      "mitigation": "Docker healthcheck, graceful fallback із примусовою HITL-ескалацією, Prometheus-алерти, Rollback < 60 с",
+      "verification_metric": "Availability >= 99.9%; Latency p95 < 250 мс (фактично 128.7 мс); MTTR <= 10 хв"
+    },
+    {
+      "id": "RISK-06",
+      "category": "Регуляторний",
+      "risk": "Невідповідність вимогам EU AI Act (High-Risk) та MDR Class IIa щодо нагляду людини",
+      "probability": 2,
+      "impact": 5,
+      "score": 10,
+      "mitigation": "Обов'язковий статус CDSS (допоміжна система), аудит версій (Model/Prompt Registry), незмінні JSON-логи",
+      "verification_metric": "100% запитів мають request_id, model_version, prompt_version та фінальне підтвердження лікаря"
+    },
+    {
+      "id": "RISK-07",
+      "category": "Доменний",
+      "risk": "Позадоменні запити з інших галузей медицини (МРТ мозку, мамографія BI-RADS)",
+      "probability": 3,
+      "impact": 3,
+      "score": 9,
+      "mitigation": "Доменний гейт відмови (поріг 0.48 + торакальні якорі + чорний список позадоменних термінів)",
+      "verification_metric": "Unanswerable Refusal Rate = 100%; False Refusal Rate на торакальних запитах = 0.0%"
+    }
+  ]
+}
